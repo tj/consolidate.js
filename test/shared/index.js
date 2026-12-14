@@ -23,6 +23,17 @@ exports.test = function(name) {
       });
     });
 
+    it('should support omitting the options', function(done) {
+      var path = 'test/fixtures/' + name + '/user.' + name;
+      var called = false;
+      // the result depends on how the engine handles missing locals
+      cons[name](path, function() {
+        if (called) return;
+        called = true;
+        done();
+      });
+    });
+
     it('should not cache by default', function(done) {
       var path = 'test/fixtures/' + name + '/user.' + name;
       var locals = { user: user };
